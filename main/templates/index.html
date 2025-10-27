@@ -1,0 +1,705 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Dessert House</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    /* Custom Navbar Styling */
+    .navbar {
+      background-color: #f8cdd0; /* Light pink */
+      padding: 12px 24px;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 24px;
+      color: #5a0a1d !important; /* Dark maroon */
+    }
+    .nav-link {
+      font-weight: 600;
+      color: #5a0a1d !important;
+      margin: 0 12px;
+    }
+    .nav-link:hover {
+      color: #b80d33 !important;
+    }
+    .search-box {
+      position: relative;
+      display: inline-block;
+      width: 300px;
+    }
+    .search-input {
+      border: 2px solid #5a0a1d;
+      border-radius: 25px;
+      padding: 8px 35px 8px 15px;
+      width: 100%;
+    }
+    .search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #5a0a1d;
+      font-size: 18px;
+    }
+    .suggestion-box {
+      display: none;
+      position: absolute;
+      top: 45px;
+      left: 0;
+      width: 100%;
+      background: #fce4ec;
+      border: 2px solid #5a0a1d;
+      border-radius: 8px;
+      padding: 10px;
+      z-index: 1000;
+    }
+    .suggestion-item {
+      display: inline-block;
+      margin: 6px;
+      padding: 6px 12px;
+      background: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #333;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .suggestion-item:hover {
+      background: #5a0a1d;
+      color: #fff;
+    }
+    .btn-login {
+      border: 1.5px solid #5a0a1d;
+      border-radius: 25px;
+      font-weight: 600;
+      color: #5a0a1d;
+      padding: 6px 18px;
+      background: transparent;
+      transition: 0.3s;
+    }
+    .btn-login:hover {
+      background: #5a0a1d;
+      color: #fff;
+    }
+    .logo-img {
+      height: 50px;
+      margin-right: 8px;
+    }
+    
+    .modal-content {
+      border-radius: 20px;
+      padding: 20px 30px;
+    }
+    .modal-header {
+      border: none;
+    }
+    .modal-title {
+      font-weight: 700;
+      font-size: 1.8rem;
+    }
+    .btn-close {
+      background-color: #b31b47;
+      border-radius: 50%;
+      opacity: 1;
+      padding: 10px;
+    }
+    .form-control {
+      border-radius: 10px;
+      background-color: #f0f0f0;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .btn-otp {
+      background-color: #f6c4c4;
+      color: #5a4040;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border-radius: 12px;
+      padding: 10px;
+      width: 100%;
+    }
+    .btn-otp:hover {
+      background-color: #e8a9a9;
+    }
+    .switch-link {
+      float: right;
+      font-weight: 600;
+      color: #0056ff;
+      font-size: 1rem;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+    .terms {
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .carousel-item img {
+      height: 500px; /* adjust height */
+      object-fit: cover;
+      border-radius: 15px;
+    }
+    .text-maroon {
+  color: #7a2030;
+}
+
+.product-card {
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+
+.testimonials-section {
+  background-image: url(back.jpg);
+  
+  height: 500px;
+  border-radius: 30px 30px 0 0;
+}
+
+.testimonial-card {
+  background-color: #f9f0f0;
+  max-width: 900px;
+  border-radius: 20px;
+  margin-top: 30px;
+  padding: 20px 40px;
+  position: relative;
+  min-height: 200px;
+}
+
+/* Testimonial items hidden by default */
+.testimonial-item {
+  display: none;
+ 
+}
+
+.testimonial-item.active {
+  display: block;
+}
+
+
+
+.testimonial-text {
+  font-size: 1.2rem;
+  color: #111;
+}
+
+.testimonial-author {
+  font-size: 1.1rem;
+  color: #000;
+}
+.order-section {
+  padding: 40px 0;
+  background-image: url(Component\ 10.png);
+  height: 400px;
+}
+
+.order-btn {
+  background-color: #c72e4e;
+  color: #fff;
+  font-weight: 600;
+  
+  border-radius: 25px;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  
+  border: 1px solid #000;
+}
+
+.order-btn:hover {
+  background-color: #a5243e;
+  transform: scale(1.05);
+  color: #fff;
+}
+footer {
+      background-color: #f9d6d6;
+      position: relative;
+      padding-top: 60px;
+    }
+    .footer-wave {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .footer-wave svg {
+      position: relative;
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 60px;
+    }
+    .footer-logo {
+      text-align: center;
+    }
+    .footer-logo img {
+      width: 70px;
+    }
+    .footer-links h5 {
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-decoration: underline;
+    }
+    .footer-links a {
+      display: block;
+      color: #70002e;
+      margin-bottom: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    .footer-contact i {
+      margin-right: 8px;
+      color: #70002e;
+    }
+    .social-icons a {
+      font-size: 24px;
+      margin: 0 8px;
+      color: #70002e;
+    }
+    .social-icons a:hover {
+      color: #d61a5e;
+    }
+    .copyright {
+      background-color: #fff;
+      padding: 10px 0;
+      text-align: center;
+      font-weight: bold;
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <!-- Logo + Title -->
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="{% static 'main/images/logo.jpg' %}" alt="logo" class="logo-img">
+        The Dessert House
+      </a>
+
+      <!-- Toggle for Mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="{% url 'aboutus' %}">About Us</a></li>
+          <!-- Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="dessertsDropdown" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            Desserts
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="dessertsDropdown">
+            <li><a class="dropdown-item" href="{% url 'all' %}">All desserts</a></li>
+            <li><a class="dropdown-item" href="{% url 'pastry' %}">Pastry</a></li>
+            <li><a class="dropdown-item" href="{% url 'browni' %}">Brownies</a></li>
+            <li><a class="dropdown-item" href="{% url 'tarts' %}">Tart</a></li>
+            <li><a class="dropdown-item" href="{% url 'tea' %}">Tea Cake</a></li>
+            <li><a class="dropdown-item" href="{% url 'cup' %}">Cup Cake</a></li>
+            <li><a class="dropdown-item" href="{% url 'jar' %}">Jar Cake</a></li>
+            <li><a class="dropdown-item" href="#">Combos</a></li>
+          </ul>
+        </li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </div>
+
+<div >
+
+  <!-- Search Component -->
+  <div class="search-box">
+    <input type="text" class="form-control search-input" placeholder="Search" id="searchInput">
+    <button class="search-btn"><i class="fas fa-search"></i></button>
+    
+    <!-- Suggestion Dropdown -->
+    <div class="suggestion-box" id="suggestionBox">
+      <a href="{% url 'browni' %}"><span class="suggestion-item">Brownies</span></a>
+      <a href="{% url 'pastry' %}"><span class="suggestion-item">Pastry</span></a>
+      <a href="{% url 'cup' %}"><span class="suggestion-item">Cup cake</span></a>
+      <a href="{% url 'tarts' %}"><span class="suggestion-item">Tart</span></a>
+      <a href="{% url 'tea' %}"><span class="suggestion-item">Tea cake</span></a>
+      <a href="{% url 'jar' %}"><span class="suggestion-item">Jar cake</span></a>
+    </div>
+  </div>
+  <!-- Login Button -->
+  <button class="btn btn-login" data-bs-toggle="modal" data-bs-target="#loginModal">
+    Login / Sign Up
+  </button>
+
+  <!-- Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">Login / Sign Up</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="loginForm" method="POST" action="{% url 'send_otp' %}">
+  {% csrf_token %}
+  <div class="mb-3 position-relative">
+    <input type="email" name="email" class="form-control" id="email" placeholder="Enter Email ID" required>
+    <a href="#" class="switch-link" id="switchToMobile">With Mobile</a>
+  </div>
+
+  <button type="submit" class="btn btn-otp">Get OTP →</button>
+
+  <p class="terms mt-3">
+    By continuing I agree to The Dessert House’s 
+    <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>.
+  </p>
+</form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JS for Switch Email/Mobile -->
+<script>
+const switchLink = document.getElementById('switchToMobile');
+const emailInput = document.getElementById('email');
+
+switchLink.addEventListener('click', function(e) {
+  e.preventDefault();
+  if (emailInput.type === 'email') {
+    emailInput.type = 'tel';
+    emailInput.placeholder = 'Enter Mobile Number';
+    switchLink.textContent = 'With Email';
+  } else {
+    emailInput.type = 'email';
+    emailInput.placeholder = 'Enter Email ID';
+    switchLink.textContent = 'With Mobile';
+  }
+});
+</script>
+  <script>
+    document.getElementById("getOtpBtn").addEventListener("click", function() {
+    let formData = new FormData();
+    formData.append("email", document.querySelector("input[name='email']").value);
+
+    fetch("{% url 'send_otp' %}", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: formData
+    }).then(res => res.json())
+      .then(data => alert(data.status));
+});
+  </script>
+</div>
+</div>
+  
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const suggestionBox = document.getElementById("suggestionBox");
+    const items = document.querySelectorAll(".suggestion-item");
+
+    // Show suggestions when focusing
+    searchInput.addEventListener("focus", () => {
+      suggestionBox.style.display = "block";
+    });
+
+    // Hide suggestions when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-box")) {
+        suggestionBox.style.display = "none";
+      }
+    });
+
+    // Click on suggestion to fill input
+    items.forEach(item => {
+      item.addEventListener("click", () => {
+        searchInput.value = item.textContent;
+        suggestionBox.style.display = "none";
+      });
+    });
+  </script>
+  </nav>
+
+
+  <div id="dessertCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="{% static 'main/images/Property 1=Group 15.png' %}" class="d-block w-100" alt="Dessert 1">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'main/images/Property 1=Group 16.png' %}" class="d-block w-100" alt="Dessert 2">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'main/images/Property 1=Group 14.png' %}" class="d-block w-100" alt="Dessert 3">
+    </div>
+    
+  </div>
+
+  <!-- Carousel Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#dessertCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#dessertCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<section class="container py-5">
+    <h2 class="text-center mb-5 fw-bold text-dark">Our Products</h2>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Product Card -->
+      <div class="col-md-4 col-sm-6 col-10">
+        <div class="card text-center product-card shadow-sm">
+          <img src="{% static 'main/images/Property 1=enchanting-butterscotch-pastries-past0213butt-AAA (5).png' %}" class="card-img-top" alt="Pastries">
+          <div class="card-body">
+            <h5 class="card-title text-maroon">Pastries</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6 col-10">
+        <div class="card text-center product-card shadow-sm">
+          <img src="{% static 'main/images/scrumptious-kit-kat-pastries-past0211choc-CCC_0 1.png' %}" class="card-img-top" alt="Brownies">
+          <div class="card-body">
+            <h5 class="card-title text-maroon">Brownies</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6 col-10">
+        <div class="card text-center product-card shadow-sm">
+          <img src="{% static 'main/images/sq-chocochips-oreo-jar-cake-jar249chocoreo-AA 1.png' %}" class="card-img-top" alt="Jar Cakes">
+          <div class="card-body">
+            <h5 class="card-title text-maroon">Jar Cakes</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card -->
+      <div class="col-md-4 col-sm-6 col-10">
+        <div class="card text-center product-card shadow-sm">
+          <img src="{% static 'main/images/sq-chocochips-oreo-jar-cake-jar249chocoreo-AA 1 (3).png' %}" class="card-img-top" alt="Pastries">
+          <div class="card-body">
+            <h5 class="card-title text-maroon">Tea Cakes</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6 col-10">
+        <div class="card text-center product-card shadow-sm">
+          <img src="{% static 'main/images/sq-chocochips-oreo-jar-cake-jar249chocoreo-AA 1 (1).png' %}" class="card-img-top" alt="Brownies">
+          <div class="card-body">
+            <h5 class="card-title text-maroon">Tarts</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6 col-10">
+        <div class="card text-center product-card shadow-sm">
+          <img src="{% static 'main/images/sq-chocochips-oreo-jar-cake-jar249chocoreo-AA 1 (2).png' %}" class="card-img-top" alt="Jar Cakes">
+          <div class="card-body">
+            <h5 class="card-title text-maroon">Cup Cakes</h5>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+<h2 style="text-align: center;" class="fw-bold text-maroon mb-4">Testimonials</h2>
+  <!-- Testimonials Section -->
+  <section class="testimonials-section text-center py-5">
+    <div class="container">
+      
+      
+      <!-- Testimonials Container -->
+      <div class="testimonial-card mx-auto p-4">
+        <div class="testimonial-item active">
+          <p class="testimonial-text fw-semibold">
+            Always a delight coming here for pastries. Loved hazelnut pastry among the ones I tried. Value for money and a must visit place!
+          </p>
+          <p class="testimonial-author fw-bold mt-4">
+            Saurabh Mehra, Madurai
+          </p>
+        </div>
+
+        <div class="testimonial-item">
+          <p class="testimonial-text fw-semibold">
+            Amazing desserts! The jar cakes are heavenly and so fresh. Service was quick and friendly.
+          </p>
+          <p class="testimonial-author fw-bold mt-4">
+            Priya Sharma, Bengaluru
+          </p>
+        </div>
+
+        <div class="testimonial-item">
+          <p class="testimonial-text fw-semibold">
+            A perfect spot for sweet cravings. The chocolate brownie was rich and moist. Highly recommend!
+          </p>
+          <p class="testimonial-author fw-bold mt-4">
+            Arjun Patel, Ahmedabad
+          </p>
+        </div>
+
+        <div class="testimonial-item">
+          <p class="testimonial-text fw-semibold">
+            Their pastries are like little pieces of art. Presentation and taste both are top-notch!
+          </p>
+          <p class="testimonial-author fw-bold mt-4">
+            Meena Reddy, Hyderabad
+          </p>
+        </div>
+      </div>
+    </div>
+
+    
+  </section>
+<script>
+    let currentIndex = 0;
+const testimonials = document.querySelectorAll(".testimonial-item");
+
+function showNextTestimonial() {
+  // Hide current
+  testimonials[currentIndex].classList.remove("active");
+
+  // Calculate next index
+  currentIndex = (currentIndex + 1) % testimonials.length;
+
+  // Show next
+  testimonials[currentIndex].classList.add("active");
+}
+
+// Start rotation every 2 seconds
+setInterval(showNextTestimonial, 2000);
+</script>
+<section class="container py-5">
+    <h2 class="text-center mb-5 fw-bold text-dark">Best Seller Combos</h2>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Product Card -->
+      <div class="col-md-4 col-sm-6 col-10">
+        <div class="card text-center product-card shadow-sm">
+          <img src="{% static 'main/images/sq-chocochips-oreo-jar-cake-jar249chocoreo-AA 1 (4).png' %}" class="card-img-top" alt="Pastries">
+          <div class="card-body">
+            <h5 class="card-title text-maroon">Set of six assorted Brownies</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6 col-10">
+        <div class="card text-center product-card shadow-sm">
+          <img src="{% static 'main/images/Component 36.png' %}" class="card-img-top" alt="Brownies">
+          <div class="card-body">
+            <h5 class="card-title text-maroon">Set of six assorted Pastries</h5>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-6 col-10">
+        <div class="card text-center product-card shadow-sm">
+          <img src="{% static 'main/images/Component 37.png' %}" class="card-img-top" alt="Jar Cakes">
+          <div class="card-body">
+            <h5 class="card-title text-maroon">Set of six assorted Pastries</h5>
+          </div>
+        </div>
+      </div>
+</div>
+</section>
+<!-- Order Section -->
+  <section class="order-section">
+    <div class="container">
+      <div class="row align-items-center rounded-3 shadow overflow-hidden">
+
+        
+
+        <!-- Right Content -->
+        <div class="text-center">
+          <a href="#" class="btn order-btn">Order Online</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+<br><br>
+  <!-- Footer -->
+  <footer class="text-dark pt-5">
+   
+
+    <div class="container pb-4">
+      <div class="row text-center text-md-start">
+        <!-- Logo -->
+        <div class="col-md-3 footer-logo mb-4">
+          <img src="{% static 'main/images/logo.jpg' %}" alt="logo" height="100px">
+          
+        </div>
+        
+        <!-- Quick Links Left -->
+        <div class="col-md-3 footer-links mb-4">
+          <h5>Quick Links</h5>
+          <a href="{% url 'aboutus' %}">About Us</a>
+          <a href="{% url 'all' %}">Desserts</a>
+          <a href="{% url 'contact' %}">Contact</a>
+          <a href="{% url 'blog' %}">Blogs</a>
+        </div>
+
+        <!-- Quick Links Right -->
+        <div class="col-md-3 footer-links mb-4">
+          <h5>&nbsp;</h5>
+          <a href="{% url 'faq' %}">FAQ</a>
+          <a href="{% url 'policy' %}">Privacy Policy</a>
+          <a href="{% url 'terms' %}">Terms and Conditions</a>
+          <a href="{% url 'refund' %}">Refund Policy</a>
+        </div>
+
+
+        <!-- Contact -->
+        <div class="col-md-3 footer-contact mb-4">
+          <p><i class="bi bi-telephone-fill"></i> +91 987 654 3210</p>
+          <p><i class="bi bi-envelope-fill"></i> Contact@thedesserthouse.in</p>
+          <div class="social-icons mt-2">
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="copyright">
+      2024@thedesserthousein
+    </div>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap JS (needed for dropdowns) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

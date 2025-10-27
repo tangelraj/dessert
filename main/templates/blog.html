@@ -1,0 +1,752 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    /* Custom Navbar Styling */
+    .navbar {
+      background-color: #f8cdd0; /* Light pink */
+      padding: 12px 24px;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 24px;
+      color: #5a0a1d !important; /* Dark maroon */
+    }
+    .nav-link {
+      font-weight: 600;
+      color: #5a0a1d !important;
+      margin: 0 12px;
+    }
+    .nav-link:hover {
+      color: #b80d33 !important;
+    }
+    .search-box {
+      position: relative;
+      display: inline-block;
+      width: 300px;
+    }
+    .search-input {
+      border: 2px solid #5a0a1d;
+      border-radius: 25px;
+      padding: 8px 35px 8px 15px;
+      width: 100%;
+    }
+    .search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #5a0a1d;
+      font-size: 18px;
+    }
+    .suggestion-box {
+      display: none;
+      position: absolute;
+      top: 45px;
+      left: 0;
+      width: 100%;
+      background: #fce4ec;
+      border: 2px solid #5a0a1d;
+      border-radius: 8px;
+      padding: 10px;
+      z-index: 1000;
+    }
+    .suggestion-item {
+      display: inline-block;
+      margin: 6px;
+      padding: 6px 12px;
+      background: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #333;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .suggestion-item:hover {
+      background: #5a0a1d;
+      color: #fff;
+    }
+    .btn-login {
+      border: 1.5px solid #5a0a1d;
+      border-radius: 25px;
+      font-weight: 600;
+      color: #5a0a1d;
+      padding: 6px 18px;
+      background: transparent;
+      transition: 0.3s;
+    }
+    .btn-login:hover {
+      background: #5a0a1d;
+      color: #fff;
+    }
+    .logo-img {
+      height: 50px;
+      margin-right: 8px;
+    }
+    
+    .modal-content {
+      border-radius: 20px;
+      padding: 20px 30px;
+    }
+    .modal-header {
+      border: none;
+    }
+    .modal-title {
+      font-weight: 700;
+      font-size: 1.8rem;
+    }
+    .btn-close {
+      background-color: #b31b47;
+      border-radius: 50%;
+      opacity: 1;
+      padding: 10px;
+    }
+    .form-control {
+      border-radius: 10px;
+      background-color: #f0f0f0;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .btn-otp {
+      background-color: #f6c4c4;
+      color: #5a4040;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border-radius: 12px;
+      padding: 10px;
+      width: 100%;
+    }
+    .btn-otp:hover {
+      background-color: #e8a9a9;
+    }
+    .switch-link {
+      float: right;
+      font-weight: 600;
+      color: #0056ff;
+      font-size: 1rem;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+    .terms {
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .blog-section {
+      padding: 40px;
+    }
+    .blog-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    .blog-image {
+      border-radius: 12px;
+    }
+    .blog-date {
+      font-weight: bold;
+      margin-top: 15px;
+      color: #6a1b9a;
+    }
+    .blog-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #6a1b9a;
+    }
+    .read-btn {
+      background-color: #b30059;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+    .read-btn:hover {
+      background-color: #8a0040;
+    }
+    #moreContent {
+      display: none;
+      margin-top: 15px;
+    }
+    .read-bt {
+      background-color: #b30059;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+    .read-bt:hover {
+      background-color: #8a0040;
+    }
+    #moreContenta {
+      display: none;
+      margin-top: 15px;
+    }
+    footer {
+      background-color: #f9d6d6;
+      position: relative;
+      padding-top: 60px;
+    }
+    .footer-wave {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .footer-wave svg {
+      position: relative;
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 60px;
+    }
+    .footer-logo {
+      text-align: center;
+    }
+    .footer-logo img {
+      width: 70px;
+    }
+    .footer-links h5 {
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-decoration: underline;
+    }
+    .footer-links a {
+      display: block;
+      color: #70002e;
+      margin-bottom: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    .footer-contact i {
+      margin-right: 8px;
+      color: #70002e;
+    }
+    .social-icons a {
+      font-size: 24px;
+      margin: 0 8px;
+      color: #70002e;
+    }
+    .social-icons a:hover {
+      color: #d61a5e;
+    }
+    .copyright {
+      background-color: #fff;
+      padding: 10px 0;
+      text-align: center;
+      font-weight: bold;
+    }
+</style>
+</head>
+<body>
+    <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <!-- Logo + Title -->
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="{% static 'main/images/logo.jpg' %}" alt="logo" class="logo-img">
+        The Dessert House
+      </a>
+
+      <!-- Toggle for Mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="{% url 'aboutus' %}">About Us</a></li>
+          <!-- Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="dessertsDropdown" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            Desserts
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="dessertsDropdown">
+            <li><a class="dropdown-item" href="{% url 'all' %}">All desserts</a></li>
+            <li><a class="dropdown-item" href="{% url 'pastry' %}">Pastry</a></li>
+            <li><a class="dropdown-item" href="{% url 'browni' %}">Brownies</a></li>
+            <li><a class="dropdown-item" href="{% url 'tarts' %}">Tart</a></li>
+            <li><a class="dropdown-item" href="{% url 'tea' %}">Tea Cake</a></li>
+            <li><a class="dropdown-item" href="{% url 'cup' %}">Cup Cake</a></li>
+            <li><a class="dropdown-item" href="{% url 'jar' %}">Jar Cake</a></li>
+            <li><a class="dropdown-item" href="#">Combos</a></li>
+          </ul>
+        </li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </div>
+
+<div >
+
+  <!-- Search Component -->
+  <div class="search-box">
+    <input type="text" class="form-control search-input" placeholder="Search" id="searchInput">
+    <button class="search-btn"><i class="fas fa-search"></i></button>
+    
+    <!-- Suggestion Dropdown -->
+    <div class="suggestion-box" id="suggestionBox">
+      <a href="{% url 'browni' %}"><span class="suggestion-item">Brownies</span></a>
+      <a href="{% url 'pastry' %}"><span class="suggestion-item">Pastry</span></a>
+      <a href="{% url 'cup' %}"><span class="suggestion-item">Cup cake</span></a>
+      <a href="{% url 'tarts' %}"><span class="suggestion-item">Tart</span></a>
+      <a href="{% url 'tea' %}"><span class="suggestion-item">Tea cake</span></a>
+      <a href="{% url 'jar' %}"><span class="suggestion-item">Jar cake</span></a>
+    </div>
+  </div>
+  <!-- Login Button -->
+  <button class="btn btn-login" data-bs-toggle="modal" data-bs-target="#loginModal">
+    Login / Sign Up
+  </button>
+
+  <!-- Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">Login / Sign Up</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="loginForm">
+            <div class="mb-3 position-relative">
+              <input type="email" class="form-control" id="email" placeholder="Enter Email ID" required>
+              <a href="#" class="switch-link" id="switchToMobile">With Mobile</a>
+            </div>
+
+            <button type="submit" class="btn btn-otp">Get OTP →</button>
+
+            <p class="terms mt-3">
+              By continuing I agree to The Dessert House’s 
+              <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS -->
+  <script>
+    const switchLink = document.getElementById('switchToMobile');
+    const emailInput = document.getElementById('email');
+
+    switchLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (emailInput.type === 'email') {
+        emailInput.type = 'tel';
+        emailInput.placeholder = 'Enter Mobile Number';
+        switchLink.textContent = 'With Email';
+      } else {
+        emailInput.type = 'email';
+        emailInput.placeholder = 'Enter Email ID';
+        switchLink.textContent = 'With Mobile';
+      }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('OTP sent successfully!');
+      emailInput.value = '';
+    });
+  </script>
+</div>
+</div>
+  
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const suggestionBox = document.getElementById("suggestionBox");
+    const items = document.querySelectorAll(".suggestion-item");
+
+    // Show suggestions when focusing
+    searchInput.addEventListener("focus", () => {
+      suggestionBox.style.display = "block";
+    });
+
+    // Hide suggestions when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-box")) {
+        suggestionBox.style.display = "none";
+      }
+    });
+
+    // Click on suggestion to fill input
+    items.forEach(item => {
+      item.addEventListener("click", () => {
+        searchInput.value = item.textContent;
+        suggestionBox.style.display = "none";
+      });
+    });
+  </script>
+  </nav>
+
+  <div class="container blog-section">
+  <h2 class="text-center mb-4 text-primary">Blogs</h2>
+  <div class="row align-items-center">
+    
+    <!-- Left Card -->
+    <div class="col-md-4 text-center">
+      <div class="blog-card">
+        <img src="{% static 'main/images/img1.jpg' %}" alt="Raksha Bandhan" class="img-fluid blog-image">
+        <p class="blog-date">29th July, 2025</p>
+        <p class="blog-title">Raksha Bandhan Celebration Ideas to Make the Day Truly Memorable</p>
+      </div>
+    </div>
+    
+    <!-- Right Content -->
+    <div class="col-md-8">
+      <h4 class="text-danger">Raksha Bandhan Celebration Ideas to Make the Day Truly Memorable</h4>
+      <p>
+        Raksha Bandhan is not just about tying a Rakhi on your brother’s wrist; it's about cherishing the 
+        special sibling bond you have with them. No matter if you live in the same house or in different cities, 
+        celebrating Raksha Bandhan deepens your connection. It's an opportunity to slow down and express love to your siblings.
+      </p>
+      <p>
+        Why not try something different this year? Whether you are celebrating in person or online, we've compiled a 
+        list of thoughtful Rakhi celebration ideas, including online Rakhi celebration ideas and gifting suggestions 
+        to make your Raksha Bandhan special.
+      </p>
+      <h5 class="text-danger">Personalised Rakhi and Sweet Delight</h5>
+      <p>
+        This one is one of the most heartfelt and creative Rakhi ideas. Make a Rakhi by yourself or customise one you've bought. 
+        Pair it with Raksha Bandhan Chocolate Gift Box or Mithai Box and a thoughtful card. 
+        It is a tiny yet kind gesture (and tasty).
+      </p>
+
+      <!-- Hidden Content -->
+      <div id="moreContent">
+        <h5 class="text-danger">Cakes That Say It All</h5>
+        <p>
+          If food is your love language, a special cake is an absolute must-have. Try The Dessert House's Raksha Bandhan Kunafa Cake for a fusion touch Dubai-style, or our Raksha Bandhan Mix Berry Chocolate Cake for those who want a classic with a fruity punch.   
+        </p>
+        <p>Too far away? Just order the cake online from our vast menu of delectable cakes and send the love to where they live. It's one of the best online Rakhi celebration ideas for siblings who live away.</p>
+        <p>What better way than to dress in comfortable PJs and watch your favourite movies together! And to go perfectly well with the movie, serve the The Dessert House dessert board made with cupcakes, pastries, cookies, and don't forget the gift—the Raksha Bandhan Mini Brownies Gift Box. For a more luxurious feel, consider gifting our Raksha Bandhan Celebration Gift Hamper Box.</p>
+        <h5 class="text-danger">Virtual Celebrations with a Delicious Touch</h5>
+        <p>
+          Not together with your sibling this Rakhi? Not a problem. Opt for virtual Rakhi celebration ideas such as a surprise doorstep delivery of the Rakhi, Raksha Bandhan Premium Gift Hamper Basket, and a cake Iv buy cake online from The Dessert House. With a video call, a shared playlist, and dessert in ou'll feel closer in no time.  
+        </p>
+        <p>Perfect Gift Hamper Exchange</p>
+        <p>Up your gift-giving game with The Dessert House's limited-edition hampers and boxes. Whether you are going simple or crazy premium, you'll find something perfect:</p>
+      <p>Gift Bags</p>
+      <p>Raksha Bandhan Premium Gift Hamper Box<br>
+
+Raksha Bandhan Luxury Gift Hamper Box
+<br>
+Raksha Bandhan Indulgence Gift Hamper Box</p>
+<p>Gift Boxes</p>
+<p>Raksha Bandhan Luxury Gift Hamper Basket
+<br>
+Raksha Bandhan Indulgence Gift Hamper Basket</p>
+<p>Each one is personalised to reflect your bond and includes luxury treats such as brownies, chocolates, and gourme acks.</p>
+<p>Note: Our Raksha Ba special products will only be available for a short time, from August 1st to August 11th, 2025. Shop soon to surprise your loved ones with our limited period festive delights!</p>      
+</div>
+
+      <!-- Button -->
+      <button id="readBtn" class="read-btn mt-2">Click to read</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("readBtn").addEventListener("click", function() {
+    let content = document.getElementById("moreContent");
+    if (content.style.display === "none" || content.style.display === "") {
+      content.style.display = "block";
+      this.innerText = "Close";
+    } else {
+      content.style.display = "none";
+      this.innerText = "Click to read";
+    }
+  });
+</script>
+
+<div class="container blog-section">
+ 
+  <div class="row align-items-center">
+<!-- Left Card -->
+    <div class="col-md-4 text-center">
+      <div class="blog-card">
+        <img src="{% static 'main/images/image 4.png' %}" alt="Raksha Bandhan" class="img-fluid blog-image">
+        <p class="blog-date">29th July, 2025</p>
+        <p class="blog-title">Happy wife day quotes, wishes and messages to make her smile</p>
+      </div>
+    </div>
+    
+    <!-- Right Content -->
+    <div class="col-md-8">
+      <h4 class="text-danger">Happy wife day quotes, wishes and messages to make her smile</h4>
+      <p>
+        Every love story is unique. but the bond between a husband and wife something truely timeless. Wife's day  is the perfect moment to pause appreciate and remind her howmuch she means to you. 
+        Words have a way of reaching the heart like nothing else and sometimes a simple can like a can carry the weight of the thousand emotions. Whether a looking for happy wife day quotes,  heartfull wishes
+        or short and sweet messages here's a  collection to help you put your feelings into words.
+      </p>
+      <h4 class="text-danger">Happy wife day quotes</h4>
+      <p>
+        Here are some thoughtful wife day quotes you can share to express your gratitude and admiration:
+      </p>
+      <p>" A wife is not just a partner; She is the heart of the home and the soul of love." <br>
+      "Behind every happy main is a wife who believed in him even when he doubted himself."<br>
+    "A good wife bring joy to ypur life strenght to your struggles, peace to your soul"<br>
+  "a wife's love is the most beautiful chapter in a man's story"</p>
+      
+      <!-- Hidden Content -->
+      <div id="moreContenta">
+        <h5 class="text-danger">Romantic wife day quotes</h5>
+      <p>
+       If you want to add a little romance toi her day,  these words say it all:
+      </p>
+      <p>"My wife, my life my forever- Happy wife's day to the one who completes me"<br>
+      "Every love song suddenly make sense when i think of you my wife."<br>
+    "You are the wish i never knew i made but the one that came true anyway"<br>
+  "My favorite place in the world is by your side. Happy wife's day." </p>
+        <p>Too far away? Just order the cake online from our vast menu of delectable cakes and send the love to where they live. It's one of the best online Rakhi celebration ideas for siblings who live away.</p>
+        <p>What better way than to dress in comfortable PJs and watch your favourite movies together! And to go perfectly well with the movie, serve the The Dessert House dessert board made with cupcakes, pastries, cookies, and don't forget the gift—the Raksha Bandhan Mini Brownies Gift Box. For a more luxurious feel, consider gifting our Raksha Bandhan Celebration Gift Hamper Box.</p>
+        <h5 class="text-danger">Virtual Celebrations with a Delicious Touch</h5>
+        <p>
+          Not together with your sibling this Rakhi? Not a problem. Opt for virtual Rakhi celebration ideas such as a surprise doorstep delivery of the Rakhi, Raksha Bandhan Premium Gift Hamper Basket, and a cake Iv buy cake online from The Dessert House. With a video call, a shared playlist, and dessert in ou'll feel closer in no time.  
+        </p>
+              
+</div>
+
+      <!-- Button -->
+      <button id="readBt" class="read-bt mt-2">Click to read</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("readBt").addEventListener("click", function() {
+    let contenta = document.getElementById("moreContenta");
+    if (contenta.style.display === "none" || contenta.style.display === "") {
+      contenta.style.display = "block";
+      this.innerText = "Close";
+    } else {
+      contenta.style.display = "none";
+      this.innerText = "Click to read";
+    }
+  });
+</script>
+<div class="container blog-section">
+  <h2 class="text-center mb-4 text-primary">Blogs</h2>
+  <div class="row align-items-center">
+    
+    <!-- Left Card -->
+    <div class="col-md-4 text-center">
+      <div class="blog-card">
+        <img src="{% static 'main/images/img1.jpg' %}" alt="Raksha Bandhan" class="img-fluid blog-image">
+        <p class="blog-date">29th July, 2025</p>
+        <p class="blog-title">Raksha Bandhan Celebration Ideas to Make the Day Truly Memorable</p>
+      </div>
+    </div>
+    
+    <!-- Right Content -->
+    <div class="col-md-8">
+      <h4 class="text-danger">Raksha Bandhan Celebration Ideas to Make the Day Truly Memorable</h4>
+      <p>
+        Raksha Bandhan is not just about tying a Rakhi on your brother’s wrist; it's about cherishing the 
+        special sibling bond you have with them. No matter if you live in the same house or in different cities, 
+        celebrating Raksha Bandhan deepens your connection. It's an opportunity to slow down and express love to your siblings.
+      </p>
+      <p>
+        Why not try something different this year? Whether you are celebrating in person or online, we've compiled a 
+        list of thoughtful Rakhi celebration ideas, including online Rakhi celebration ideas and gifting suggestions 
+        to make your Raksha Bandhan special.
+      </p>
+      <h5 class="text-danger">Personalised Rakhi and Sweet Delight</h5>
+      <p>
+        This one is one of the most heartfelt and creative Rakhi ideas. Make a Rakhi by yourself or customise one you've bought. 
+        Pair it with Raksha Bandhan Chocolate Gift Box or Mithai Box and a thoughtful card. 
+        It is a tiny yet kind gesture (and tasty).
+      </p>
+
+      <!-- Hidden Content -->
+      <div id="moreContent">
+        <h5 class="text-danger">Cakes That Say It All</h5>
+        <p>
+          If food is your love language, a special cake is an absolute must-have. Try The Dessert House's Raksha Bandhan Kunafa Cake for a fusion touch Dubai-style, or our Raksha Bandhan Mix Berry Chocolate Cake for those who want a classic with a fruity punch.   
+        </p>
+        <p>Too far away? Just order the cake online from our vast menu of delectable cakes and send the love to where they live. It's one of the best online Rakhi celebration ideas for siblings who live away.</p>
+        <p>What better way than to dress in comfortable PJs and watch your favourite movies together! And to go perfectly well with the movie, serve the The Dessert House dessert board made with cupcakes, pastries, cookies, and don't forget the gift—the Raksha Bandhan Mini Brownies Gift Box. For a more luxurious feel, consider gifting our Raksha Bandhan Celebration Gift Hamper Box.</p>
+        <h5 class="text-danger">Virtual Celebrations with a Delicious Touch</h5>
+        <p>
+          Not together with your sibling this Rakhi? Not a problem. Opt for virtual Rakhi celebration ideas such as a surprise doorstep delivery of the Rakhi, Raksha Bandhan Premium Gift Hamper Basket, and a cake Iv buy cake online from The Dessert House. With a video call, a shared playlist, and dessert in ou'll feel closer in no time.  
+        </p>
+        <p>Perfect Gift Hamper Exchange</p>
+        <p>Up your gift-giving game with The Dessert House's limited-edition hampers and boxes. Whether you are going simple or crazy premium, you'll find something perfect:</p>
+      <p>Gift Bags</p>
+      <p>Raksha Bandhan Premium Gift Hamper Box<br>
+
+Raksha Bandhan Luxury Gift Hamper Box
+<br>
+Raksha Bandhan Indulgence Gift Hamper Box</p>
+<p>Gift Boxes</p>
+<p>Raksha Bandhan Luxury Gift Hamper Basket
+<br>
+Raksha Bandhan Indulgence Gift Hamper Basket</p>
+<p>Each one is personalised to reflect your bond and includes luxury treats such as brownies, chocolates, and gourme acks.</p>
+<p>Note: Our Raksha Ba special products will only be available for a short time, from August 1st to August 11th, 2025. Shop soon to surprise your loved ones with our limited period festive delights!</p>      
+</div>
+
+      <!-- Button -->
+      <button id="readBtn" class="read-btn mt-2">Click to read</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("readBtn").addEventListener("click", function() {
+    let content = document.getElementById("moreContent");
+    if (content.style.display === "none" || content.style.display === "") {
+      content.style.display = "block";
+      this.innerText = "Close";
+    } else {
+      content.style.display = "none";
+      this.innerText = "Click to read";
+    }
+  });
+</script>
+
+<div class="container blog-section">
+ 
+  <div class="row align-items-center">
+<!-- Left Card -->
+    <div class="col-md-4 text-center">
+      <div class="blog-card">
+        <img src="{% static 'main/images/image 4.png' %}" alt="Raksha Bandhan" class="img-fluid blog-image">
+        <p class="blog-date">29th July, 2025</p>
+        <p class="blog-title">Happy wife day quotes, wishes and messages to make her smile</p>
+      </div>
+    </div>
+    
+    <!-- Right Content -->
+    <div class="col-md-8">
+      <h4 class="text-danger">Happy wife day quotes, wishes and messages to make her smile</h4>
+      <p>
+        Every love story is unique. but the bond between a husband and wife something truely timeless. Wife's day  is the perfect moment to pause appreciate and remind her howmuch she means to you. 
+        Words have a way of reaching the heart like nothing else and sometimes a simple can like a can carry the weight of the thousand emotions. Whether a looking for happy wife day quotes,  heartfull wishes
+        or short and sweet messages here's a  collection to help you put your feelings into words.
+      </p>
+      <h4 class="text-danger">Happy wife day quotes</h4>
+      <p>
+        Here are some thoughtful wife day quotes you can share to express your gratitude and admiration:
+      </p>
+      <p>" A wife is not just a partner; She is the heart of the home and the soul of love." <br>
+      "Behind every happy main is a wife who believed in him even when he doubted himself."<br>
+    "A good wife bring joy to ypur life strenght to your struggles, peace to your soul"<br>
+  "a wife's love is the most beautiful chapter in a man's story"</p>
+      
+      <!-- Hidden Content -->
+      <div id="moreContenta">
+        <h5 class="text-danger">Romantic wife day quotes</h5>
+      <p>
+       If you want to add a little romance toi her day,  these words say it all:
+      </p>
+      <p>"My wife, my life my forever- Happy wife's day to the one who completes me"<br>
+      "Every love song suddenly make sense when i think of you my wife."<br>
+    "You are the wish i never knew i made but the one that came true anyway"<br>
+  "My favorite place in the world is by your side. Happy wife's day." </p>
+        <p>Too far away? Just order the cake online from our vast menu of delectable cakes and send the love to where they live. It's one of the best online Rakhi celebration ideas for siblings who live away.</p>
+        <p>What better way than to dress in comfortable PJs and watch your favourite movies together! And to go perfectly well with the movie, serve the The Dessert House dessert board made with cupcakes, pastries, cookies, and don't forget the gift—the Raksha Bandhan Mini Brownies Gift Box. For a more luxurious feel, consider gifting our Raksha Bandhan Celebration Gift Hamper Box.</p>
+        <h5 class="text-danger">Virtual Celebrations with a Delicious Touch</h5>
+        <p>
+          Not together with your sibling this Rakhi? Not a problem. Opt for virtual Rakhi celebration ideas such as a surprise doorstep delivery of the Rakhi, Raksha Bandhan Premium Gift Hamper Basket, and a cake Iv buy cake online from The Dessert House. With a video call, a shared playlist, and dessert in ou'll feel closer in no time.  
+        </p>
+              
+</div>
+
+      <!-- Button -->
+      <button id="readBt" class="read-bt mt-2">Click to read</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("readBt").addEventListener("click", function() {
+    let contenta = document.getElementById("moreContenta");
+    if (contenta.style.display === "none" || contenta.style.display === "") {
+      contenta.style.display = "block";
+      this.innerText = "Close";
+    } else {
+      contenta.style.display = "none";
+      this.innerText = "Click to read";
+    }
+  });
+</script>
+<!-- Footer -->
+  <footer class="text-dark pt-5">
+   
+
+    <div class="container pb-4">
+      <div class="row text-center text-md-start">
+        <!-- Logo -->
+        <div class="col-md-3 footer-logo mb-4">
+          <img src="{% static 'main/images/logo.jpg' %}" alt="logo" height="100px">
+          
+        </div>
+        
+        <!-- Quick Links Left -->
+        <div class="col-md-3 footer-links mb-4">
+          <h5>Quick Links</h5>
+          <a href="{% url 'aboutus' %}">About Us</a>
+          <a href="{% url 'all' %}">Desserts</a>
+          <a href="{% url 'contact' %}">Contact</a>
+          <a href="{% url 'blog' %}">Blogs</a>
+        </div>
+
+        <!-- Quick Links Right -->
+        <div class="col-md-3 footer-links mb-4">
+          <h5>&nbsp;</h5>
+          <a href="{% url 'faq' %}">FAQ</a>
+          <a href="{% url 'policy' %}">Privacy Policy</a>
+          <a href="{% url 'terms' %}">Terms and Conditions</a>
+          <a href="{% url 'refund' %}">Refund Policy</a>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-md-3 footer-contact mb-4">
+          <p><i class="bi bi-telephone-fill"></i> +91 987 654 3210</p>
+          <p><i class="bi bi-envelope-fill"></i> Contact@thedesserthouse.in</p>
+          <div class="social-icons mt-2">
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="copyright">
+      2024@thedesserthousein
+    </div>
+  </footer>
+  <!-- Bootstrap JS (needed for dropdowns) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
